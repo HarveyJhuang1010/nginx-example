@@ -1,0 +1,21 @@
+     error_page 404 /404.html;                                                                                                                                                                                  
+     location = /404.html {
+          root /var/www/game/static/error/;
+     }
+     location = /bg_404.png {
+         root /var/www/game/static/error/;
+     }
+     location = /bg_main.jpg {
+         root /var/www/game/static/error/;
+     }
+     location = /bg_error_main.jpg {
+         root /var/www/game/static/error/;
+     }
+ 
+     error_page 403 /403.html;
+     location = /403.html {
+         root /var/www/game/static/error/;
+     }
+     location = /bg_403.png {
+         root /var/www/game/static/error/;
+     }

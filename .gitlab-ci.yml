@@ -1,0 +1,27 @@
+image: stg-reg.star-link-oa.com/devops/ansible-runner:2.1
+default:
+  tags:
+    - dt-rel
+
+stages:
+  - deploy
+
+variables:
+    ANSIBLE_FORCE_COLOR: "true"
+
+before_script:
+  - eval $(ssh-agent -s)
+  - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+  - echo "$dt_rel_k8s_runner_key" | base64 -d | ssh-add -
+
+deploy:
+  stage: deploy
+  script:
+    - source deploy.env
+    - echo "Deploying SERVICE=dt-dev-nginx with ACTION=$ACTION"
+    - IFS=',' read -ra ACTIONS <<< "$ACTION"
+    - |
+      for action in "${ACTIONS[@]}"; do
+        echo "Running $action for dt-dev-nginx"
+        ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i hosts deployment.yml --extra-vars "srv_action=$action" --diff
+      done

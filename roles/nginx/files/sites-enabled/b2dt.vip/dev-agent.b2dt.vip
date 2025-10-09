@@ -1,0 +1,23 @@
+server {
+    listen 80;
+    server_name dev-agent.fb2dt.vip;
+
+    root /var/www/ams;
+    index index.html;
+    include /etc/nginx/conf.d/global_error;
+
+    access_log /var/log/nginx/dev-agent.fb2dt.vip.log country_log;
+    error_log /var/log/nginx/dev-agent.fb2dt.vip.-error.log;
+
+    location / {
+#        if ($game_tw_ip_whitelist = 1) {
+#            break;
+#        }
+
+#        if ($geoip_country_code ~ "(TW)") {
+#            return 403;
+#        }
+        try_files $uri $uri/ /index.html;
+    }
+
+}

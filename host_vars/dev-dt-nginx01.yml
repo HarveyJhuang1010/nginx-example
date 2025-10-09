@@ -1,0 +1,6 @@
+service: openresty
+site_conf_path: sites-enabled
+
+#ansible 目標主機 IP
+ansible_user: root
+ansible_host: 10.1.103.51

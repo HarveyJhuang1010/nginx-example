@@ -1,0 +1,30 @@
+---
+- name: "顯示{{ service }} 狀態，並存入output變數"
+  command: "service {{ service }} status"
+  args:
+    warn: false
+  when: srv_action == "status" or srv_action == "config_change"
+  register: output
+
+- name: "顯示{{ service }} 狀態"
+  debug:
+    var: output.stdout_lines
+  when: srv_action == "status" or srv_action == "config_change"
+
+- name: "重新載入{{ service }}配置"
+  service:
+    name: "{{ service }}"
+    state: reloaded
+  when: srv_action == "reload"
+
+- name: "重啟{{ service }}服務"
+  service:
+    name: "{{ service }}"
+    state: restarted
+  when: srv_action == "restart"
+
+- name: "停止{{ service }}服務"
+  service:
+    name: "{{ service }}"
+    state: stopped
+  when: srv_action == "stop"

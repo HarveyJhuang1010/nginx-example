@@ -1,0 +1,7 @@
+- name: start config sync procexs
+  import_playbook: config_change.yml
+  when: (srv_action == "config_change" )
+
+- name: start service maintain process
+  import_playbook: srv_maintain.yml
+  when: ( srv_action == "stop"  or srv_action == "start" or srv_action == "reload" or srv_action == "status" or srv_action == "restart")

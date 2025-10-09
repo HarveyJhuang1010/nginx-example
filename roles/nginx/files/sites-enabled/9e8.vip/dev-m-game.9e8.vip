@@ -1,0 +1,17 @@
+server {
+    listen 80;
+    listen [::]:80;
+
+        root /data/game-mobile-ui;
+	index index.html;
+	include /etc/nginx/conf.d/global_error;
+        server_name dev-m-game.9e666.club dev-m-game.9e666.vip dev-m-game.9e66.club dev-m-game.9e66.vip dev-m-game.9e6.club dev-m-game.9e6.vip dev-m-game.9e888.club dev-m-game.9e888.vip dev-m-game.9e88.club dev-m-game.9e88.vip dev-m-game.9e8.club dev-m-game.9e8.com dev-m-game.9e8.vip dev-m-game.9evip888.com dev-m-game.9evip88.com dev-m-game.9evip8.com;
+
+	access_log /var/log/nginx/dev-m-game.9e8.vip.log;
+	error_log /var/log/nginx/dev-m-game.9e8.vip.log;
+
+
+        location / {
+        }
+
+}

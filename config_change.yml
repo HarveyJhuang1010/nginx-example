@@ -1,0 +1,7 @@
+- hosts: dev-dt-nginx
+  serial: "25%"
+  remote_user: root
+
+  roles:
+  - nginx
+  - logrotate

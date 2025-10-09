@@ -1,0 +1,5 @@
+- name: Install the openresty rpm from a remote repo
+  yum:
+    name: "{{ nginx_packages }}"
+    state: present
+    validate_certs: false

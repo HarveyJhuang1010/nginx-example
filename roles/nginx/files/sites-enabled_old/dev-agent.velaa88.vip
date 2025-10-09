@@ -1,0 +1,17 @@
+server {
+    listen 80;
+    listen [::]:80;
+
+        root /data/ams-ui;
+	index index.html;
+	include /etc/nginx/conf.d/global_error;
+        server_name dev-agent.velaa88.vip;
+
+	access_log /var/log/nginx/dev-agent.velaa88.vip.log;
+	error_log /var/log/nginx/dev-agent.velaa88.vip-error.log;
+
+
+        location / {
+        }
+
+}

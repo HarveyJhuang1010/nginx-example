@@ -1,0 +1,17 @@
+server {
+    listen 80;
+    listen [::]:80;
+
+        root /data/ams-ui;
+	index index.html;
+	include /etc/nginx/conf.d/global_error;
+        server_name dev-agent.9e666.club dev-agent.9e666.vip dev-agent.9e66.club dev-agent.9e66.vip dev-agent.9e6.club dev-agent.9e6.vip dev-agent.9e888.club dev-agent.9e888.vip dev-agent.9e88.club dev-agent.9e88.vip dev-agent.9e8.club dev-agent.9e8.com dev-agent.9e8.vip dev-agent.9evip888.com dev-agent.9evip88.com dev-agent.9evip8.com;
+
+	access_log /var/log/nginx/dev-agent.9e8.vip.log;
+	error_log /var/log/nginx/dev-agent.9e8.vip-error.log;
+
+
+        location / {
+        }
+
+}

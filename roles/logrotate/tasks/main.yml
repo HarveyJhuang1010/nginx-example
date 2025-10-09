@@ -1,0 +1,22 @@
+---
+- name: "更新目標主機nginx的logrotate配置檔"
+  template: src={{ item.src }}  dest={{ item.dest }} mode={{ item.mode }}
+  with_items:
+  - { src: 'logrotate.conf', dest: "/etc/logrotate.d/nginx",  mode: 644 }
+  - { src: 'cronfile.conf', dest: "/etc/cron.d/nginx.cron",  mode: 644 }
+
+- name: "確認logrotate內容/etc/logrotate.d/nginx"
+  shell: "cat /etc/logrotate.d/nginx"
+  register: logrotate_txt
+
+- name: "顯示目前logrotate狀態"
+  debug:
+    msg: "{{ logrotate_txt.stdout_lines }}"
+
+- name: "確認排程內容/etc/cron.d/nginx.cron"
+  shell: "cat /etc/cron.d/nginx.cron"
+  register: cron_txt
+
+- name: "顯示目前排程狀態"
+  debug:
+    msg: "{{ cron_txt.stdout_lines }}"

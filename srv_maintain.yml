@@ -1,0 +1,5 @@
+- hosts: dev-dt-nginx
+  remote_user: root
+
+  roles:
+  - service-maintainess

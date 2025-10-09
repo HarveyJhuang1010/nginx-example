@@ -1,0 +1,44 @@
+---
+#- include: install.yml
+
+- name: "更新[ nginx.cfg ]配置檔案"
+  template:
+    src:  "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: root
+    group: root
+    mode: 0644
+    #validate: "openresty -t -c %s"
+  with_items:
+  - { src: 'nginx.conf.j2', dest: '/usr/local/openresty/nginx/conf/nginx.conf' }
+
+- name: "同步conf.d、modules目錄配置檔案"
+  synchronize:
+    src: "{{ item.source }}"
+    dest: "{{ item.dest }}"
+    delete: yes
+    recursive: yes
+    rsync_opts:
+    - "--no-motd"
+    - "--exclude=.*.swp"
+  with_items:
+    - { source: 'modules', dest: '/usr/local/openresty/nginx/' }
+    - { source: 'conf.d', dest: '/etc/nginx/' }
+    - { source: "{{ site_conf_path }}", dest: '/etc/nginx/' }
+    - { source: 'GeoIP.dat', dest: '/etc/nginx/' }
+#    - { source: 'geoipupdate.sh', dest: '/etc/nginx/' }
+#    - { source: 'geoipupdate.cron', dest: '/etc/cron.d/' }
+#    - { source: '403', dest: '/var/www/static/' }
+#    - { source: '404', dest: '/var/www/static/' }
+    - { source: 'conf_modules', dest: '/usr/local/openresty/nginx/conf/' }
+
+- name: "配置檔驗證..."
+  shell: "openresty -t > /tmp/openresty_validate.log 2>&1"
+
+- name: "將驗證資訊保存至openresty變數中..."
+  shell: cat "/tmp/openresty_validate.log"
+  register: openresty
+
+- name: "顯示配置檔驗證訊息..."
+  debug:
+    msg: "{{ openresty.stdout_lines }}"

@@ -1,0 +1,86 @@
+worker_processes  auto;
+
+include /usr/local/openresty/nginx/conf/modules/*.conf;
+include /usr/local/openresty/nginx/conf/conf_modules/*.conf;
+
+events {
+    worker_connections  768;
+}
+
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+
+    log_format country_log
+        '[$geoip_country_code] - $remote_addr - $remote_user [$time_local] "$request" '
+        '$status $body_bytes_sent "$http_referer" '
+        '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log /var/log/nginx/access.log;
+    error_log /var/log/nginx/error.log;
+
+    sendfile        on;
+    tcp_nopush     on;
+    tcp_nodelay         on;
+    keepalive_timeout   65;
+    types_hash_max_size 2048;
+    server_tokens off;
+    server_names_hash_max_size 1024;
+    geoip_country /etc/nginx/GeoIP.dat;
+    geoip_proxy 0.0.0.0/0;
+    geoip_proxy_recursive on;
+
+    real_ip_header X-Forwarded-For;
+    set_real_ip_from 0.0.0.0/0;
+    real_ip_recursive on;
+
+    ##
+    # Gzip Settings
+    ##
+
+    gzip on;
+    gzip_disable "msie6";
+
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_buffers 16 8k;
+    gzip_http_version 1.1;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        #return 444;
+
+    #zabbix监控nginx配置
+
+    location /nginx_status {
+        stub_status on;
+        access_log off;
+        allow 127.0.0.1;
+        deny all;
+        }
+    }
+
+
+    ##
+    # Virtual Host Configs
+    ##
+
+    include /etc/nginx/conf.d/*.conf;
+    include /etc/nginx/sites-enabled/wt/*;
+    include /etc/nginx/sites-enabled/t01/*;
+    include /etc/nginx/sites-enabled/c01/*;
+
+    geo $remote_addr $ip_whitelist {
+        default 0;
+        61.222.207.211 1;
+        61.222.207.216 1;
+        124.108.146.20 1;
+        211.23.191.175 1;
+	119.31.184.26 1;
+        }
+}
